@@ -224,57 +224,111 @@
 
 #region Exercise 5
 
+//class Program
+//{
+//    static void Main()
+//    {
+
+//        Queue<string> printQueue = new Queue<string>();
+
+//        printQueue.Enqueue("Report.pdf");
+//        printQueue.Enqueue("Invoice.pdf");
+//        printQueue.Enqueue("Letter.docx");
+//        printQueue.Enqueue("Resume.pdf");
+//        printQueue.Enqueue("Photo.jpg");
+
+
+//        Console.WriteLine("Print Queue:");
+
+//        foreach (string document in printQueue)
+//        {
+//            Console.WriteLine(document);
+//        }
+
+//        Console.WriteLine("Count: " + printQueue.Count);
+
+
+//        Console.WriteLine("\nNext Document: " + printQueue.Peek());
+
+
+//        Console.WriteLine("\nProcessing Queue:");
+
+//        while (printQueue.Count > 0)
+//        {
+//            string document = printQueue.Dequeue();
+//            Console.WriteLine("Printing: " + document);
+//        }
+
+//        bool success = printQueue.TryDequeue(out string nextDocument);
+
+//        Console.WriteLine("\nTryDequeue Success: " + success);
+
+//        if (success)
+//        {
+//            Console.WriteLine("Document: " + nextDocument);
+//        }
+//        else
+//        {
+//            Console.WriteLine("Queue is empty. No document to print.");
+//        }
+//    }
+//}
+
+
+
+
+
+#endregion
+
+#region Exercise 6
+
 class Program
 {
     static void Main()
     {
-        
-        Queue<string> printQueue = new Queue<string>();
-
-        printQueue.Enqueue("Report.pdf");
-        printQueue.Enqueue("Invoice.pdf");
-        printQueue.Enqueue("Letter.docx");
-        printQueue.Enqueue("Resume.pdf");
-        printQueue.Enqueue("Photo.jpg");
+   
+        Stack<string> history = new Stack<string>();
 
         
-        Console.WriteLine("Print Queue:");
+        history.Push("google.com");
+        history.Push("github.com");
+        history.Push("stackoverflow.com");
+        history.Push("youtube.com");
+        history.Push("claude.ai");
 
-        foreach (string document in printQueue)
+        
+        Console.WriteLine("Current Page: " + history.Peek());
+
+        
+        Console.WriteLine("\nGoing Back:");
+
+        for (int i = 0; i < 3; i++)
         {
-            Console.WriteLine(document);
+            string page = history.Pop();
+            Console.WriteLine("Leaving: " + page);
         }
 
-        Console.WriteLine("Count: " + printQueue.Count);
+        
+        Console.WriteLine("\nCurrent Page After Back: " + history.Peek());
 
         
-        Console.WriteLine("\nNext Document: " + printQueue.Peek());
+        history.Pop();
+        history.Pop();
 
-        
-        Console.WriteLine("\nProcessing Queue:");
+        bool success = history.TryPop(out string lastPage);
 
-        while (printQueue.Count > 0)
-        {
-            string document = printQueue.Dequeue();
-            Console.WriteLine("Printing: " + document);
-        }
-
-        bool success = printQueue.TryDequeue(out string nextDocument);
-
-        Console.WriteLine("\nTryDequeue Success: " + success);
+        Console.WriteLine("\nTryPop Success: " + success);
 
         if (success)
         {
-            Console.WriteLine("Document: " + nextDocument);
+            Console.WriteLine("Page: " + lastPage);
         }
         else
         {
-            Console.WriteLine("Queue is empty. No document to print.");
+            Console.WriteLine("Stack is empty. No page to go back to.");
         }
     }
 }
-
-
 
 
 
