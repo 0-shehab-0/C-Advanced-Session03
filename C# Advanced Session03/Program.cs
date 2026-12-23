@@ -166,58 +166,117 @@
 
 #region Exercise 4
 
+//class Program
+//{
+//    static void Main()
+//    {
+
+//        HashSet<string> emails =
+//            new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+
+//        emails.Add("ahmed@test.com");
+//        emails.Add("AHMED@test.com");
+//        emails.Add("sara@test.com");
+//        emails.Add("Sara@Test.Com");
+
+
+//        Console.WriteLine("Email Count: " + emails.Count);
+
+//        Console.WriteLine("\nStored Emails:");
+//        foreach (string email in emails)
+//        {
+//            Console.WriteLine(email);
+//        }
+
+//        HashSet<int> setA = new HashSet<int> { 1, 2, 3, 4, 5 };
+//        HashSet<int> setB = new HashSet<int> { 4, 5, 6, 7, 8 };
+
+//        HashSet<int> union = new HashSet<int>(setA);
+//        union.UnionWith(setB);
+
+//        Console.WriteLine("\nUnion: " + string.Join(", ", union));
+
+//        HashSet<int> intersection = new HashSet<int>(setA);
+//        intersection.IntersectWith(setB);
+
+//        Console.WriteLine("Intersection: " +
+//            string.Join(", ", intersection));
+
+
+//        HashSet<int> difference = new HashSet<int>(setA);
+//        difference.ExceptWith(setB);
+
+//        Console.WriteLine("Except: " +
+//            string.Join(", ", difference));
+
+
+//        HashSet<int> smallSet = new HashSet<int> { 1, 2 };
+
+//        Console.WriteLine("Is {1,2} subset of Set A? " +
+//            smallSet.IsSubsetOf(setA));
+//    }
+//}
+
+
+
+#endregion
+
+#region Exercise 5
+
 class Program
 {
     static void Main()
     {
         
-        HashSet<string> emails =
-            new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        Queue<string> printQueue = new Queue<string>();
+
+        printQueue.Enqueue("Report.pdf");
+        printQueue.Enqueue("Invoice.pdf");
+        printQueue.Enqueue("Letter.docx");
+        printQueue.Enqueue("Resume.pdf");
+        printQueue.Enqueue("Photo.jpg");
 
         
-        emails.Add("ahmed@test.com");
-        emails.Add("AHMED@test.com");
-        emails.Add("sara@test.com");
-        emails.Add("Sara@Test.Com");
+        Console.WriteLine("Print Queue:");
 
-        
-        Console.WriteLine("Email Count: " + emails.Count);
-
-        Console.WriteLine("\nStored Emails:");
-        foreach (string email in emails)
+        foreach (string document in printQueue)
         {
-            Console.WriteLine(email);
+            Console.WriteLine(document);
         }
 
-        HashSet<int> setA = new HashSet<int> { 1, 2, 3, 4, 5 };
-        HashSet<int> setB = new HashSet<int> { 4, 5, 6, 7, 8 };
+        Console.WriteLine("Count: " + printQueue.Count);
 
-        HashSet<int> union = new HashSet<int>(setA);
-        union.UnionWith(setB);
+        
+        Console.WriteLine("\nNext Document: " + printQueue.Peek());
 
-        Console.WriteLine("\nUnion: " + string.Join(", ", union));
+        
+        Console.WriteLine("\nProcessing Queue:");
 
-        HashSet<int> intersection = new HashSet<int>(setA);
-        intersection.IntersectWith(setB);
+        while (printQueue.Count > 0)
+        {
+            string document = printQueue.Dequeue();
+            Console.WriteLine("Printing: " + document);
+        }
 
-        Console.WriteLine("Intersection: " +
-            string.Join(", ", intersection));
+        bool success = printQueue.TryDequeue(out string nextDocument);
 
-       
-        HashSet<int> difference = new HashSet<int>(setA);
-        difference.ExceptWith(setB);
+        Console.WriteLine("\nTryDequeue Success: " + success);
 
-        Console.WriteLine("Except: " +
-            string.Join(", ", difference));
-
-      
-        HashSet<int> smallSet = new HashSet<int> { 1, 2 };
-
-        Console.WriteLine("Is {1,2} subset of Set A? " +
-            smallSet.IsSubsetOf(setA));
+        if (success)
+        {
+            Console.WriteLine("Document: " + nextDocument);
+        }
+        else
+        {
+            Console.WriteLine("Queue is empty. No document to print.");
+        }
     }
 }
 
 
 
+
+
 #endregion
+
