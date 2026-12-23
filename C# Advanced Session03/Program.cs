@@ -54,55 +54,112 @@
 #endregion
 
 #region Exercise 2
+//class Program
+//{
+//    static void Main()
+//    {
+
+//        SortedDictionary<int, string> leaderboard =
+//            new SortedDictionary<int, string>();
+
+//        leaderboard.Add(500, "Ahmed");
+//        leaderboard.Add(200, "Sara");
+//        leaderboard.Add(800, "Ali");
+//        leaderboard.Add(350, "Mona");
+
+
+//        Console.WriteLine("Leaderboard:");
+
+//        foreach (var player in leaderboard)
+//        {
+//            Console.WriteLine(player.Key + " = " + player.Value);
+//        }
+
+
+//        Console.WriteLine("\nFirst Key: " + leaderboard.Keys.First());
+//        Console.WriteLine("First Value: " + leaderboard.Values.First());
+
+
+//        Console.WriteLine("\nScore 500 Exists: " +
+//            leaderboard.ContainsKey(500));
+
+
+//        if (leaderboard.TryGetValue(999, out string playerName))
+//        {
+//            Console.WriteLine("Player: " + playerName);
+//        }
+//        else
+//        {
+//            Console.WriteLine("Player with score 999 not found");
+//        }
+
+
+//        leaderboard.Remove(200);
+
+//        Console.WriteLine("\nUpdated Leaderboard:");
+
+//        foreach (var player in leaderboard)
+//        {
+//            Console.WriteLine(player.Key + " = " + player.Value);
+//        }
+//    }
+//}
+
+#endregion
+
+#region Exercise 3
+
 class Program
 {
     static void Main()
     {
         
-        SortedDictionary<int, string> leaderboard =
-            new SortedDictionary<int, string>();
+        Dictionary<string, string> phoneBook =
+            new Dictionary<string, string>();
 
-        leaderboard.Add(500, "Ahmed");
-        leaderboard.Add(200, "Sara");
-        leaderboard.Add(800, "Ali");
-        leaderboard.Add(350, "Mona");
+        phoneBook.Add("Ahmed", "01012345678");
+        phoneBook.Add("Sara", "01112345678");
+        phoneBook.Add("Ali", "01212345678");
+        phoneBook.Add("Mona", "01512345678");
 
         
-        Console.WriteLine("Leaderboard:");
+        phoneBook["Omar"] = "01098765432";
 
-        foreach (var player in leaderboard)
+        
+        try
         {
-            Console.WriteLine(player.Key + " = " + player.Value);
+            phoneBook.Add("Ahmed", "01055555555");
         }
-
-  
-        Console.WriteLine("\nFirst Key: " + leaderboard.Keys.First());
-        Console.WriteLine("First Value: " + leaderboard.Values.First());
-
-        
-        Console.WriteLine("\nScore 500 Exists: " +
-            leaderboard.ContainsKey(500));
+        catch (ArgumentException ex)
+        {
+            Console.WriteLine("Error: " + ex.Message);
+        }
 
        
-        if (leaderboard.TryGetValue(999, out string playerName))
-        {
-            Console.WriteLine("Player: " + playerName);
-        }
-        else
-        {
-            Console.WriteLine("Player with score 999 not found");
-        }
+        bool added = phoneBook.TryAdd("Ahmed", "01055555555");
 
-      
-        leaderboard.Remove(200);
+        Console.WriteLine("TryAdd succeeded: " + added);
 
-        Console.WriteLine("\nUpdated Leaderboard:");
+        
+        bool exists = phoneBook.ContainsKey("Khaled");
 
-        foreach (var player in leaderboard)
-        {
-            Console.WriteLine(player.Key + " = " + player.Value);
-        }
+        Console.WriteLine("Khaled exists: " + exists);
+
+        
+        string phone = phoneBook.GetValueOrDefault("Khaled", "Not Found");
+
+        Console.WriteLine("Khaled's Phone: " + phone);
+
+        
+        Console.WriteLine("\nAll Contacts:");
+        Console.WriteLine(string.Join(", ", phoneBook.Keys));
+
+        
+        Console.WriteLine("\nAll Phone Numbers:");
+        Console.WriteLine(string.Join(", ", phoneBook.Values));
     }
 }
+
+
 
 #endregion
