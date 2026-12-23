@@ -109,54 +109,112 @@
 
 #region Exercise 3
 
+//class Program
+//{
+//    static void Main()
+//    {
+
+//        Dictionary<string, string> phoneBook =
+//            new Dictionary<string, string>();
+
+//        phoneBook.Add("Ahmed", "01012345678");
+//        phoneBook.Add("Sara", "01112345678");
+//        phoneBook.Add("Ali", "01212345678");
+//        phoneBook.Add("Mona", "01512345678");
+
+
+//        phoneBook["Omar"] = "01098765432";
+
+
+//        try
+//        {
+//            phoneBook.Add("Ahmed", "01055555555");
+//        }
+//        catch (ArgumentException ex)
+//        {
+//            Console.WriteLine("Error: " + ex.Message);
+//        }
+
+
+//        bool added = phoneBook.TryAdd("Ahmed", "01055555555");
+
+//        Console.WriteLine("TryAdd succeeded: " + added);
+
+
+//        bool exists = phoneBook.ContainsKey("Khaled");
+
+//        Console.WriteLine("Khaled exists: " + exists);
+
+
+//        string phone = phoneBook.GetValueOrDefault("Khaled", "Not Found");
+
+//        Console.WriteLine("Khaled's Phone: " + phone);
+
+
+//        Console.WriteLine("\nAll Contacts:");
+//        Console.WriteLine(string.Join(", ", phoneBook.Keys));
+
+
+//        Console.WriteLine("\nAll Phone Numbers:");
+//        Console.WriteLine(string.Join(", ", phoneBook.Values));
+//    }
+//}
+
+
+
+#endregion
+
+#region Exercise 4
+
 class Program
 {
     static void Main()
     {
         
-        Dictionary<string, string> phoneBook =
-            new Dictionary<string, string>();
-
-        phoneBook.Add("Ahmed", "01012345678");
-        phoneBook.Add("Sara", "01112345678");
-        phoneBook.Add("Ali", "01212345678");
-        phoneBook.Add("Mona", "01512345678");
+        HashSet<string> emails =
+            new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
         
-        phoneBook["Omar"] = "01098765432";
+        emails.Add("ahmed@test.com");
+        emails.Add("AHMED@test.com");
+        emails.Add("sara@test.com");
+        emails.Add("Sara@Test.Com");
 
         
-        try
+        Console.WriteLine("Email Count: " + emails.Count);
+
+        Console.WriteLine("\nStored Emails:");
+        foreach (string email in emails)
         {
-            phoneBook.Add("Ahmed", "01055555555");
+            Console.WriteLine(email);
         }
-        catch (ArgumentException ex)
-        {
-            Console.WriteLine("Error: " + ex.Message);
-        }
+
+        HashSet<int> setA = new HashSet<int> { 1, 2, 3, 4, 5 };
+        HashSet<int> setB = new HashSet<int> { 4, 5, 6, 7, 8 };
+
+        HashSet<int> union = new HashSet<int>(setA);
+        union.UnionWith(setB);
+
+        Console.WriteLine("\nUnion: " + string.Join(", ", union));
+
+        HashSet<int> intersection = new HashSet<int>(setA);
+        intersection.IntersectWith(setB);
+
+        Console.WriteLine("Intersection: " +
+            string.Join(", ", intersection));
 
        
-        bool added = phoneBook.TryAdd("Ahmed", "01055555555");
+        HashSet<int> difference = new HashSet<int>(setA);
+        difference.ExceptWith(setB);
 
-        Console.WriteLine("TryAdd succeeded: " + added);
+        Console.WriteLine("Except: " +
+            string.Join(", ", difference));
 
-        
-        bool exists = phoneBook.ContainsKey("Khaled");
+      
+        HashSet<int> smallSet = new HashSet<int> { 1, 2 };
 
-        Console.WriteLine("Khaled exists: " + exists);
-
-        
-        string phone = phoneBook.GetValueOrDefault("Khaled", "Not Found");
-
-        Console.WriteLine("Khaled's Phone: " + phone);
-
-        
-        Console.WriteLine("\nAll Contacts:");
-        Console.WriteLine(string.Join(", ", phoneBook.Keys));
-
-        
-        Console.WriteLine("\nAll Phone Numbers:");
-        Console.WriteLine(string.Join(", ", phoneBook.Values));
+        Console.WriteLine("Is {1,2} subset of Set A? " +
+            smallSet.IsSubsetOf(setA));
     }
 }
 
